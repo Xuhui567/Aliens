@@ -4,11 +4,12 @@ import pygame.font
 from pygame.sprite import Group
 
 from ship import Ship
+from paths import resource_path
 
 
 def _load_font(size):
     """Load a font that supports Chinese, falling back to the default font."""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "simhei.ttf")
+    path = resource_path(os.path.join("fonts", "simhei.ttf"))
     if os.path.exists(path):
         try:
             return pygame.font.Font(path, size)

@@ -1,5 +1,7 @@
 import os
 
+from paths import data_dir
+
 
 class GameStats:
     """Track statistics for Alien Invasion."""
@@ -14,17 +16,19 @@ class GameStats:
 
     def _read_high_score(self):
         """Read the high score from file, or return 0 if unavailable."""
-        if not os.path.exists('high_score.txt'):
+        path = os.path.join(data_dir(), "high_score.txt")
+        if not os.path.exists(path):
             return 0
         try:
-            with open('high_score.txt', 'r') as f:
+            with open(path, 'r') as f:
                 return int(f.read())
         except (ValueError, OSError):
             return 0
 
     def save_high_score(self):
         """Write the current high score to file."""
-        with open('high_score.txt', 'w') as f:
+        path = os.path.join(data_dir(), "high_score.txt")
+        with open(path, 'w') as f:
             f.write(str(self.high_score))
 
     def reset_stats(self):

@@ -1,6 +1,8 @@
 import pygame
 from pygame.sprite import Sprite
 
+from paths import resource_path
+
 
 class Ship(Sprite):
     """A class to manage the ship."""
@@ -13,7 +15,7 @@ class Ship(Sprite):
         self.screen_rect = ai_game.screen.get_rect()
 
         # Load the ship image and get its rect.
-        self.image = pygame.image.load('images/feichuan.bmp')
+        self.image = pygame.image.load(resource_path('images/feichuan.bmp'))
         new_width = 60
         new_height = int(self.image.get_height() * new_width / self.image.get_width())
         self.image = pygame.transform.smoothscale(self.image, (new_width, new_height))
