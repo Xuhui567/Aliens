@@ -1,5 +1,7 @@
 import pygame.font
 
+from scoreboard import _load_font
+
 
 class Button:
     """A class to build buttons for the game."""
@@ -13,7 +15,7 @@ class Button:
         self.width, self.height = 200, 50
         self.button_color = (0, 135, 0)
         self.text_color = (255, 255, 255)
-        self.font = pygame.font.Font(None, 48)
+        self.font = _load_font(48)
 
         # Build the button's rect object and center it.
         self.rect = pygame.Rect(0, 0, self.width, self.height)
