@@ -8,12 +8,12 @@ from ship import Ship
 
 def _load_font(size):
     """Load a font that supports Chinese, falling back to the default font."""
-    for path in (r"C:\Windows\Fonts\simhei.ttf", r"C:\Windows\Fonts\msyh.ttc"):
-        if os.path.exists(path):
-            try:
-                return pygame.font.Font(path, size)
-            except Exception:
-                pass
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "simhei.ttf")
+    if os.path.exists(path):
+        try:
+            return pygame.font.Font(path, size)
+        except Exception:
+            pass
     return pygame.font.Font(None, size)
 
 
